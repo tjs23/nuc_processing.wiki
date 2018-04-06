@@ -23,6 +23,9 @@ are mandatory, though its is usual to also use _-re1_ (primary restriction enzym
 Default is MboI), `-o` (root name of output files) and `-re2` (secondary restriction
 enzyme in double-digest experiments). Chromatin contact output is created in the [NCC data format](https://github.com/tjs23/nuc_processing/wiki/NCC-data-format)
 
+The [split_fastq_barcodes](ttps://github.com/tjs23/nuc_processing/wiki/split_fastq_barcodes) command can be used to split FASTQ files that represent many cells, each with a different barcodes sequence, into separate paired read
+files. Note this command supercedes the splitFastqBarcodes.py, though the latter is still available.
+
 The [nuc_contact_map](https://github.com/tjs23/nuc_processing/wiki/nuc_contact_map) command takes the contact data from NCC format files to
 make all-chromosome contact map graphics in SVG format. This is automatically
 run on the main output of NucProcess, but can be run as required on any NCC
@@ -31,6 +34,21 @@ format file.
 The [nuc_contact_probability](https://github.com/tjs23/nuc_processing/wiki/nuc_contact_probability) command takes the contact data from one or more
 NCC format files to create log plots of contact probability versus sequence
 separation for intra chromosomal contacts.
+
+## Barcoded input
+
+Any barcoded input FASTQ files must first be separated into separate samples/cells before running nuc_process. We provide [split_fastq_barcodes](ttps://github.com/tjs23/nuc_processing/wiki/split_fastq_barcodes), though the plitFastqBarcodes.py script mentioned in the primary reference is still available and may be run as follows:
+
+  python splitFastqBarcodes.py MULTIPLEXED_DATA_r_1.fq MULTIPLEXED_DATA_r_2.fq
+
+This will generate paired FASTQ files of the form:
+
+  MULTIPLEXED_DATA_r_1_CGC.fq  MULTIPLEXED_DATA_r_2_CGC.fq
+  MULTIPLEXED_DATA_r_1_TAA.fq  MULTIPLEXED_DATA_r_2_TAA.fq
+
+where the file names are tagged with the corresponding barcode sequence. These
+demultiplexed files can then be used as input to NucProcess, specifying only one
+barcode for each run.
 
 ## Basic operation
 
