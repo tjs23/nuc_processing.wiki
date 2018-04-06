@@ -19,7 +19,7 @@ UNIX-like systems using pip:
 ## Basic operation
 
 To run NucProcess issue the 'nuc_process' command with the command line options
-described below. The options -i (input FASTQ files) and -g (genome reference)
+described below. The options -i (input [FASTQ files](https://en.wikipedia.org/wiki/FASTQ_format)) and -g (genome reference)
 are mandatory, though its is usual to also use -re1 (primary restriction enzyme.
 Default is MboI), -o (root name of output files) and -re2 (secondary restriction
 enzyme in double-digest experiments).
@@ -32,6 +32,14 @@ format file.
 The 'nuc_contact_probability' command takes the contact data from one or more
 NCC format files to create log plots of contact probability versus sequence
 separation for intra chromosomal contacts.
+
+Typical first-time use, which creates a genome index and RE-digest files:
+
+`nuc_process  -f /chromosomes/*.fa -o CELL_1 -v -a -k -re1 MboI -re2 AluI -s 150-2000 -n 12 -g /genome/GENOME_BUILD -i /data/SEQUENCING_DATA_r_?.fq`
+
+Typical use thereafter:
+
+`nuc_process -o CELL_1 -v -a -k -re1 MboI -re2 AluI -s 150-2000 -n 8 -g /genome/GENOME_BUILD -i /data/SEQUENCING_DATA_r_?.fq`
 
 ## Versions
 
