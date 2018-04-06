@@ -5,7 +5,7 @@
 NucProcess does not require and special installation and may be run directly from
 its download location (e.g. after cloning the GitHub repository), though all the component files must reside in the same directory.
 
-This software uses Python version 2 or 3 and requires that the Numpy 
+This software uses Python version 2 or 3 and requires that the [NumPy](http://www.numpy.org/) 
 package is installed and available to the Python version that runs
 NucProcess.
 
@@ -13,7 +13,7 @@ Numpy is available in bundled Python packages like Anaconda or Canopy,
 in most Linux distributions' package managers or can be installed on most
 UNIX-like systems using pip:
 
-  pip install numpy
+`pip install numpy`
 
 
 ## Basic operation
