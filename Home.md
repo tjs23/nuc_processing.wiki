@@ -21,7 +21,7 @@ To run NucProcess issue the `nuc_process` command with the command line options
 described below. The options `-i` (input [FASTQ files](https://en.wikipedia.org/wiki/FASTQ_format)) and `-g` (genome reference)
 are mandatory, though its is usual to also use _-re1_ (primary restriction enzyme.
 Default is MboI), `-o` (root name of output files) and `-re2` (secondary restriction
-enzyme in double-digest experiments).
+enzyme in double-digest experiments). Chromatin contact output is created in the [NCC data format](https://github.com/tjs23/nuc_processing/wiki/NCC-data-format)
 
 The `nuc_contact_map` command takes the contact data from NCC format files to
 make all-chromosome contact map graphics in SVG format. This is automatically
@@ -50,7 +50,7 @@ For the above commands:
 /chromosomes/ directory will be used for creation of the genome index and RE cut
 site files
 
-`-o specifies CELL_NAME` will be used for naming the output. In this case the main
+`-o specifies CELL_NAME` will be used for naming the [NCC format](https://github.com/tjs23/nuc_processing/wiki/NCC-data-format) output. In this case the main
 output contact file will be `CELL_NAME.ncc`
 
 `-v` specifies verbose output of processing progress
