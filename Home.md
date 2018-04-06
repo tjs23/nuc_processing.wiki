@@ -19,3 +19,6 @@ If you use NucProcess in published work, please cite the following reference:
 
   Stevens et al. Nature. 2017 Apr 6;544(7648):59-64 [PMID:28289288](https://www.ncbi.nlm.nih.gov/pubmed/28289288)
 
+## Licencing
+
+NucProcess is licensed under GNU Lesser General Public License v3.0
