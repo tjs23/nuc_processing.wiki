@@ -18,9 +18,9 @@ UNIX-like systems using pip:
 ## Commands
 
 To run NucProcess issue the `nuc_process` command with the command line options
-described below. The options _-i_ (input [FASTQ files](https://en.wikipedia.org/wiki/FASTQ_format)) and _-g_ (genome reference)
+described below. The options `-i` (input [FASTQ files](https://en.wikipedia.org/wiki/FASTQ_format)) and `-g` (genome reference)
 are mandatory, though its is usual to also use _-re1_ (primary restriction enzyme.
-Default is MboI), _-o_ (root name of output files) and _-re2_ (secondary restriction
+Default is MboI), `-o` (root name of output files) and `-re2` (secondary restriction
 enzyme in double-digest experiments).
 
 The `nuc_contact_map` command takes the contact data from NCC format files to
@@ -31,7 +31,6 @@ format file.
 The `nuc_contact_probability` command takes the contact data from one or more
 NCC format files to create log plots of contact probability versus sequence
 separation for intra chromosomal contacts.
-
 
 ## Basic operation
 
@@ -56,7 +55,7 @@ output contact file will be `CELL_NAME.ncc`
 
 `-v` specifies verbose output of processing progress
 
-`-a` specifies to generate ambiguous contact files: CELL_1_ambig.ncc in this case
+`-a` specifies to generate ambiguous contact files: `CELL_NAME_ambig.ncc` in this case
 
 `-k` specifies to keep all the intermediate processing files: Filtered NCC files,
 clipped FASTQ files and the main Bowtie2 mapping SAM files 
@@ -65,7 +64,7 @@ clipped FASTQ files and the main Bowtie2 mapping SAM files
 enzymes.conf)
 
 `-re2` is the secondary restriction enzyme used to release the fragments (option
-not used for Nextera based protocol)
+not used for sonication/Nextera based protocol)
 
 `-s` is the valid molecule/fragment size range, as used in the DNA sequencing
 
