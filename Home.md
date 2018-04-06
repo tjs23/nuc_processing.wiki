@@ -1,4 +1,3 @@
-
 # NucProcess
 
 NucProcess is a Python program to process DNA read-pair data obtained from Hi-C experiments, with a primary emphasis on handling datasets derived from single-cells. Processing single-cell Hi-C contacts, which relate to only one underlying 3D geometry, enables the calculation of whole genome structures, e.g using [NucDynamics](https://github.com/tjs23/nuc_dynamics). NucProcess may be used for canonical, multi-cell Hi-C (see -p option), but by default any input data is assumed to represent only one cell.
