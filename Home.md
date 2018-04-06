@@ -17,18 +17,18 @@ UNIX-like systems using pip:
 
 ## Commands
 
-To run NucProcess issue the `nuc_process` command with the command line options
+To run NucProcess issue the [nuc_process](https://github.com/tjs23/nuc_processing/wiki/nuc_process) command with the command line options
 described below. The options `-i` (input [FASTQ files](https://en.wikipedia.org/wiki/FASTQ_format)) and `-g` (genome reference)
 are mandatory, though its is usual to also use _-re1_ (primary restriction enzyme.
 Default is MboI), `-o` (root name of output files) and `-re2` (secondary restriction
 enzyme in double-digest experiments). Chromatin contact output is created in the [NCC data format](https://github.com/tjs23/nuc_processing/wiki/NCC-data-format)
 
-The `nuc_contact_map` command takes the contact data from NCC format files to
+The [nuc_contact_map](https://github.com/tjs23/nuc_processing/wiki/nuc_contact_map) command takes the contact data from NCC format files to
 make all-chromosome contact map graphics in SVG format. This is automatically
 run on the main output of NucProcess, but can be run as required on any NCC
 format file.
 
-The `nuc_contact_probability` command takes the contact data from one or more
+The [nuc_contact_probability](https://github.com/tjs23/nuc_processing/wiki/nuc_contact_probability) command takes the contact data from one or more
 NCC format files to create log plots of contact probability versus sequence
 separation for intra chromosomal contacts.
 
