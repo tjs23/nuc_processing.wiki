@@ -15,22 +15,13 @@ UNIX-like systems using pip:
 
 `pip install numpy`
 
-
-## Basic operation
+## Commands
 
 To run NucProcess issue the _nuc_process_ command with the command line options
 described below. The options _-i_ (input [FASTQ files](https://en.wikipedia.org/wiki/FASTQ_format)) and _-g_ (genome reference)
 are mandatory, though its is usual to also use _-re1_ (primary restriction enzyme.
 Default is MboI), _-o_ (root name of output files) and _-re2_ (secondary restriction
 enzyme in double-digest experiments).
-
-Typical first-time use, which creates a genome index and RE-digest files:
-
-`nuc_process  -f /chromosomes/*.fa -o CELL_1 -v -a -k -re1 MboI -re2 AluI -s 150-2000 -n 12 -g /genome/GENOME_BUILD -i /data/SEQUENCING_DATA_r_?.fq`
-
-Typical use thereafter:
-
-`nuc_process -o CELL_1 -v -a -k -re1 MboI -re2 AluI -s 150-2000 -n 8 -g /genome/GENOME_BUILD -i /data/SEQUENCING_DATA_r_?.fq`
 
 The _nuc_contact_map_ command takes the contact data from NCC format files to
 make all-chromosome contact map graphics in SVG format. This is automatically
@@ -40,6 +31,63 @@ format file.
 The _nuc_contact_probability_ command takes the contact data from one or more
 NCC format files to create log plots of contact probability versus sequence
 separation for intra chromosomal contacts.
+
+
+## Basic operation
+
+Typical first-time use, which creates a genome index and RE-digest files:
+
+`nuc_process  -f /chromosomes/*.fa -o CELL_NAME -v -a -k -re1 MboI -re2 AluI -s 150-2000 -n 12 -g GENOME_DIR/GENOME_BUILD_NAME -i DATA_DIR/SEQUENCING_DATA_r_?.fq`
+
+(substituting upper-case values)
+
+Typical use thereafter:
+
+`nuc_process -o CELL_NAME -v -a -k -re1 MboI -re2 AluI -s 150-2000 -n 8 -g GENOME_DIR/GENOME_BUILD_NAME -i DATA_DIR/SEQUENCING_DATA_r_?.fq`
+
+For the above commands:
+
+`-f /chromosomes/*.fa` states that all FASTA files (ending in .fa) in the
+/chromosomes/ directory will be used for creation of the genome index and RE cut
+site files
+
+-o specifies CELL_1 will be used for naming the output. In this case the main
+output contact file will be CELL_1.ncc
+
+-v specifies verbose output of processing progress
+
+-a specifies to generate ambiguous contact files: CELL_1_ambig.ncc in this case
+
+-k specifies to keep all the intermediate processing files: Filtered NCC files,
+clipped FASTQ files and the main Bowtie2 mapping SAM files 
+
+-re1 is the primary restriction enzyme type at the ligation junction (see
+enzymes.conf)
+
+-re2 is the secondary restriction enzyme used to release the fragments (option
+not used for Nextera based protocol)
+
+-s is the valid molecule/fragment size range, as used in the DNA sequencing
+
+-n is the number of parallel CPU cores to use with Bowtie2
+
+-g GENOME_BUILD is the root name for the Bowtie2 genome index without any file
+extension and in this case would refer to files GENOME_BUILD.1.bt2,
+GENOME_BUILD.rev.1.bt2 etc.
+
+-i SEQUENCING_DATA_r_?.fq is a wild-card expression matching the two input FASTQ
+files (though two separate file names, separated by a space can be specified).
+In this case the expression would match SEQUENCING_DATA_r_1.fq and
+SEQUENCING_DATA_r_2.fq - the paired sequence read files.
+
+
+To generate contact map graphics from an NCC format file:
+
+  nuc_contact_map -i CELL_1.ncc
+
+
+This will generate the output graphics file CELL_1_contact_map.svg. However, the
+output file name maye be specified via the -o option.
 
 ## Versions
 
