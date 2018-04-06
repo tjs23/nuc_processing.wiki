@@ -18,20 +18,11 @@ UNIX-like systems using pip:
 
 ## Basic operation
 
-To run NucProcess issue the 'nuc_process' command with the command line options
-described below. The options -i (input [FASTQ files](https://en.wikipedia.org/wiki/FASTQ_format)) and -g (genome reference)
-are mandatory, though its is usual to also use -re1 (primary restriction enzyme.
-Default is MboI), -o (root name of output files) and -re2 (secondary restriction
+To run NucProcess issue the _nuc_process_ command with the command line options
+described below. The options _-i_ (input [FASTQ files](https://en.wikipedia.org/wiki/FASTQ_format)) and _-g_ (genome reference)
+are mandatory, though its is usual to also use _-re1_ (primary restriction enzyme.
+Default is MboI), _-o_ (root name of output files) and _-re2_ (secondary restriction
 enzyme in double-digest experiments).
-
-The 'nuc_contact_map' command takes the contact data from NCC format files to
-make all-chromosome contact map graphics in SVG format. This is automatically
-run on the main output of NucProcess, but can be run as required on any NCC
-format file.
-
-The 'nuc_contact_probability' command takes the contact data from one or more
-NCC format files to create log plots of contact probability versus sequence
-separation for intra chromosomal contacts.
 
 Typical first-time use, which creates a genome index and RE-digest files:
 
@@ -40,6 +31,15 @@ Typical first-time use, which creates a genome index and RE-digest files:
 Typical use thereafter:
 
 `nuc_process -o CELL_1 -v -a -k -re1 MboI -re2 AluI -s 150-2000 -n 8 -g /genome/GENOME_BUILD -i /data/SEQUENCING_DATA_r_?.fq`
+
+The _nuc_contact_map_ command takes the contact data from NCC format files to
+make all-chromosome contact map graphics in SVG format. This is automatically
+run on the main output of NucProcess, but can be run as required on any NCC
+format file.
+
+The _nuc_contact_probability_ command takes the contact data from one or more
+NCC format files to create log plots of contact probability versus sequence
+separation for intra chromosomal contacts.
 
 ## Versions
 
