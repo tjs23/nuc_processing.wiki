@@ -1,8 +1,37 @@
 # NucProcess
 
-NucProcess is a Python program to process DNA read-pair data obtained from Hi-C experiments, with a primary emphasis on handling datasets derived from single-cells. Processing single-cell Hi-C contacts, which relate to only one underlying 3D geometry, enables the calculation of whole genome structures, e.g using [NucDynamics](https://github.com/tjs23/nuc_dynamics). NucProcess may be used for canonical, multi-cell Hi-C (see -p option), but by default any input data is assumed to represent only one cell.
+## Installation
 
-This software takes paired FASTQ sequence read files, a reference genome sequence and knowledge of experimental parameters (restriction enzyme type and the range of size of DNA fragments sequenced in the library) to create processed, Hi-C contact files. By default, the output is generated in Nuc Chromatin Contact (NCC) format, which is a simple text based format described in the README and which is directly compatible with [NucDynamics](https://github.com/tjs23/nuc_dynamics). A processing report document and a contact map will also be generated for each run; in SVG format that can be viewed in most web browsers.
+NucProcess does not require and special installation and may be run directly from
+its download location (e.g. after cloning the GitHub repository), though all the component files must reside in the same directory.
+
+This software uses Python version 2 or 3 and requires that the Numpy 
+package is installed and available to the Python version that runs
+NucProcess.
+
+Numpy is available in bundled Python packages like Anaconda or Canopy,
+in most Linux distributions' package managers or can be installed on most
+UNIX-like systems using pip:
+
+  pip install numpy
+
+
+## Basic operation
+
+To run NucProcess issue the 'nuc_process' command with the command line options
+described below. The options -i (input FASTQ files) and -g (genome reference)
+are mandatory, though its is usual to also use -re1 (primary restriction enzyme.
+Default is MboI), -o (root name of output files) and -re2 (secondary restriction
+enzyme in double-digest experiments).
+
+The 'nuc_contact_map' command takes the contact data from NCC format files to
+make all-chromosome contact map graphics in SVG format. This is automatically
+run on the main output of NucProcess, but can be run as required on any NCC
+format file.
+
+The 'nuc_contact_probability' command takes the contact data from one or more
+NCC format files to create log plots of contact probability versus sequence
+separation for intra chromosomal contacts.
 
 ## Versions
 
