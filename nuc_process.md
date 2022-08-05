@@ -11,7 +11,7 @@ The nuc_process command is used to create Hi-C chromatin contact data in [NCC fo
 `-h, --help`
 Show command line options and exit
 
-####Positional arguments:
+#### Positional arguments:
 
 `FASTQ_FILE [FASTQ_FILE ...]`
 Input paired-read FASTQ files to process. Accepts
@@ -19,7 +19,7 @@ wildcards that match paired files. If more than two
 files are input, processing will be run in batch mode
 using the same parameters.
 
-####Optional arguments:
+#### Optional arguments:
 
 `-g GENOME_FILE`  
 Location of genome index files to map sequence reads
@@ -115,11 +115,11 @@ Number of whole-genome and hence cromosome copies, e.g. for G2 phase; Default 1 
 `-lim MAX_READS, --limit-reads MAX_READS`
 Limit the number of input reads considered: useful fortesting population Hi-C data prior to a lengthy full run
 
-`-5 CLIP_BP, --5-prime-trim CLIP_BP`
-Number of base pairs to trim from the 5' start of all input reads.Default: 0
+`-5 CLIP_BP`
+Number of base pairs to trim from the 5' start of all input reads. Default: 0
 
-`-3 CLIP_BP, --3-prime-trim CLIP_BP`
-Number of base pairs to trim from the 3' end of all input reads.Default: 0
+`-3 CLIP_BP`
+Number of base pairs to trim from the 3' end of all input reads. Default: 0
 
 `-ad [ADAPTER_SEQ [ADAPTER_SEQ ...]]`
 Adapter sequences to truncate reads at (or blank for none). E.g. Nextera:CTGTCTCTTATA, Illumina universal:AGATCGGAAGAGC. Default: AGATCGGAAGAGC (Illumina universal)
