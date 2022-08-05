@@ -45,11 +45,11 @@ Originally the ambiguity group was an integer identity number for the group; it 
 
 The NCC ambiguity group is now specified with via a {group_size}.{is_active} sub-format. Here {group_size} is the number of alternative pairs, but is *only present on the first line for the group*, otherwise it is "0". The {is_active} part is either "1" or "0" depending if that line (contact pair) is active or not.
 
-For example for the following two lines the first ambiguity code is "2.1": there are two pairs for this group and this line is active. The second code is "0.1": this line is not first in the group and is also active. The the third code is "1.0": there is only one pair in this group and the line is inactive.
+For example for the following two lines the first ambiguity code is "2.1": there are two pairs for this group and this line is active. The second code is "0.1": this line is in the same group as the first and is also active. The the third code is "1.0": this line is in a new group, with only one pair, and the line is inactive.
 
 `chr10.b 25126043 25125933 25125805 25126302 - chr10.b 25736466 25736315 25736194 25736671 - 2.1 20 1`
 `chr10.a 25863031 25862880 25862753 25863236 - chr10.b 25126043 25125933 25125805 25126302 - 0.1 20 0`
 `chr14.a 18522852 18522701 18522632 18523275 - chr15.a 18773961 18773893 18773149 18773895 - 1.0 70 0`
 
-The reason to have zeros instead of group sizes for the second and subsequent pairs is for human readability. This makes it visually obvious what the extent of the group is within the lines of the file. 
+The reason to have zeros instead of group sizes for the second and subsequent pairs is for human readability; this makes it visually obvious what the extent of the group is within the lines of the file. 
 
