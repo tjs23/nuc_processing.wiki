@@ -40,7 +40,7 @@ Location of a file containing chromosome names for the genome build: tab-separat
 Location of a file containing chromosome names for a second hybrid genome build. This file is only mandatory if an RE1 mapping file has not already been created for the genome. The names in this file must exactly match those for the other genome build where chromosomes are homologous. The file may be built automatically from NCBI genome FASTA files using the supplied "nuc_sequence_names" program
 
 `-re1 ENZYME`
-Primary restriction enzyme (for ligation junctions). May be set to "None" for MicroC etc., where digestion is not sequence specific.  Default: MboI. Available: AluI, BglII, DpnII, DpnII*, HindIII, HindIII*, MboI, None
+Primary restriction enzyme (for ligation junctions). May be set to "None" for MicroC etc., where digestion is not sequence specific. Options with "*" denote promiscuous/secondary cleavage activity at star sites. Default: MboI. Available: AluI, BglII, DpnII, DpnII*, HindIII, HindIII*, MboI, None
 
 `-re2 ENZYME`
 Secondary restriction enzyme (if used). Available: AluI, BglII, DpnII, DpnII*, HindIII, HindIII*, MboI, None
@@ -110,10 +110,10 @@ Display verbose messages to report progress
 Whether to only accept uniquely mapping genome positions and not attempt to resolve certain classes of ambiguous mapping where a single   perfect match is found.
 
 `-cc GENOME_COPIES`
-Number of whole-genome and hence cromosome copies, e.g. for G2 phase; Default 1 unless as second genome index is specified for hybrid samples
+Number of whole-genome, and hence chromosome copies, e.g. for G2 phase; Default 1 for a single genome index or 2 if second genome index is specified, for hybrid samples
 
-`-lim MAX_READS, --limit-reads MAX_READS`
-Limit the number of input reads considered: useful fortesting population Hi-C data prior to a lengthy full run
+`-lim MAX_READS`
+Limit the number of input reads considered: useful for testing population Hi-C data prior to a lengthy full run
 
 `-5 CLIP_BP`
 Number of base pairs to trim from the 5' start of all input reads. Default: 0
